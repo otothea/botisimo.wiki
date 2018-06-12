@@ -1,4 +1,4 @@
-Below is a list of custom command ideas submitted by the community that you might want to add to your chats. You can create custom commands for your account at botisimo.com/account/commands
+Below is a list of custom command ideas submitted by the community that you might want to add to your chats. You can create custom commands for your account at [botisimo.com/account/commands](botisimo.com/account/commands)
 
 # TWITCH
 
@@ -37,6 +37,24 @@ $(channel) currently has $(fetch https://mixer.com/api/v1/channels/$(urlencode $
 ```
 @player1: !followers
 @botisimo: Botisimo currently has 319 followers
+```
+
+# TWITCH & MIXER
+
+### !followage
+**response:**
+```
+$(mixer $(username) followed $(countdown $(fetch https://mixer.com/api/v1/channels/$(channelid)/follow?where=id:eq:$(userid) 0.followed.createdAt)))$(twitch $(fetch https://2g.be/twitch/following.php?user=$(urlencode $(username))&channel=$(urlencode $(js '$(channel)'.replace('#', '')))&format=$(urlencode mwdhms)))
+```
+**usage mixer:** 
+```
+@player1: !followage
+@botisimo: @player1 followed 3 months 27 days 4 hours 22 seconds ago
+```
+**usage twitch:**
+```
+@player1: !followage
+@botisimo: @player1 has been following botisimo for 8 months, 3 weeks, 3 days, 8 hours, 29 minutes, 39 seconds
 ```
 
 # ALL PLATFORMS
