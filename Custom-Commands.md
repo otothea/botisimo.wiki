@@ -132,3 +132,16 @@ $[cost $(1 100)] $(username) pays $(1 100) coins to spin the wheel and $(pick $(
 @player1: !spin
 @botisimo: @player1 pays 100 coins to spin the wheel and loses it all
 ```
+
+***
+
+### !currency
+**response:**
+```
+$(username) you currently have $(currency) currency
+```
+**usage:**
+```
+@player1: !currency
+@botisimo: @player1 you currently have 329 currency
+```
