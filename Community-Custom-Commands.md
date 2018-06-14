@@ -39,6 +39,35 @@ $(channel) currently has $(fetch https://mixer.com/api/v1/channels/$(urlencode $
 @botisimo: Botisimo currently has 319 followers
 ```
 
+***
+
+### !gamestats
+**response:**
+```
+$(js (function() {
+	var game_id = '$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id)';
+
+	var game_name = '$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id) name)';
+
+	var game_online = '$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id) online)';
+	game_online = parseInt(game_online);
+
+	var game_viewers = '$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id) viewersCurrent)';
+	game_viewers = parseInt(game_viewers);
+
+	var game_average = (game_viewers / game_online).toFixed(2);
+
+	return game_name+" currently has "+game_online.toLocaleString()+" streamers and "+game_viewers.toLocaleString()+" viewers for an average of "+game_average.toLocaleString()+" per streamer.";
+})())
+```
+**usage:**
+```
+@player1: !followage
+@botisimo: @game_name currently has @game_online streamers and @game_viewers viewers for an average of @game_average per streamer.
+```
+
+***
+
 # TWITCH & MIXER
 
 ### !followage
