@@ -45,13 +45,19 @@ $(channel) currently has $(fetch https://mixer.com/api/v1/channels/$(urlencode $
 **response:**
 ```
 $(js (function() {
-    var game = JSON.parse('$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/$(channel)?fields=type type.id))');
-    var game_name = game.name;
-    var game_online = parseInt(game.online);
-    var game_viewers = parseInt(game.viewersCurrent);
-    var game_average = (game_viewers / game_online).toFixed(2);
+	var game_id = '$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id)';
 
-    return game.name+" currently has "+game_online.toLocaleString()+" streamers and "+game_viewers.toLocaleString()+" viewers for an average of "+game_average.toLocaleString()+" per streamer.";
+	var game_name = '$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id) name)';
+
+	var game_online = '$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id) online)';
+	game_online = parseInt(game_online);
+
+	var game_viewers = '$(fetch https://mixer.com/api/v1/types/$(fetch https://mixer.com/api/v1/channels/Cool_Beans?fields=type type.id) viewersCurrent)';
+	game_viewers = parseInt(game_viewers);
+
+	var game_average = (game_viewers / game_online).toFixed(2);
+
+	return game_name+" currently has "+game_online.toLocaleString()+" streamers and "+game_viewers.toLocaleString()+" viewers for an average of "+game_average.toLocaleString()+" per streamer.";
 })())
 ```
 **usage:**
