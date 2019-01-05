@@ -56,7 +56,7 @@ $(js (function() {
 ```
 **usage:**
 ```
-@player1: !followage
+@player1: !gamestats
 @botisimo: @game_name currently has @game_online streamers and @game_viewers viewers for an average of @game_average per streamer.
 ```
 
